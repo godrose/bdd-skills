@@ -53,3 +53,5 @@ build-order no whole run counted	flows/rules.ts	s~  if \(undef === null\) return
 build-order stream output dropped	flows/run.sh	s~--output-format stream-json --verbose --session-id~--output-format json --session-id~
 build-order events not saved	flows/run.sh	s~    printf '%s\\n' "\$out" > "\$rd/turn-\$tt-events\.jsonl"\n~~
 build-order default expected per-scenario	flows/run.sh	s~\[ -n "\$order" \] \|\| order=all-first~[ -n "$order" ] || order=per-scenario~
+report-shape ids from the first E1 message	flows/rules.ts	s~const list = msg\.find\(\(t\) => stripDev\(t\)[^\r\n]*~const list = msg.find((t) => /\\bE1\\b/.test(t));~
+report-shape checklist without ids allowed	flows/rules.ts	s~  if \(list !== undefined && ids\.length === 0\) shape\.push\("the checklist has no example ids"\);~~
