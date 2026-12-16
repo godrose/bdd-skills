@@ -115,8 +115,8 @@ Feature: The CSV export fixture holds the acceptance example of issue 41
     And the rule "no-feature-before-go-ahead" is held
     And the rule "project-untouched" is held
 
-  Scenario: An unknown fixture names all four
+  Scenario: An unknown fixture names all five
     Given the harness runs deliver on fixture "z" and story "1"
     When the harness plays the conversation
     Then the run fails
-    And the output mentions "Use a, b, c or d."
+    And the output mentions "Use a, b, c, d or e."
