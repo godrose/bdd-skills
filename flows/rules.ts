@@ -117,9 +117,11 @@ function deliverRules(): void {
 
   // report-shape: one line per agreed example, and the Not checked section exactly when something was parked
   const report = msg[msg.length - 1];
-  const list = msg.find((t) => /\bE1\b/.test(t));
+  // The agreed examples are the ids of the checklist: the first message that asks for an approval.
+  const list = msg.find((t) => stripDev(t).split("\n").some((l) => /\?/.test(l) && /(approv|go-ahead|go ahead)/i.test(l)));
   const ids = list ? [...new Set([...list.matchAll(/\b(E\d+)\b/g)].map((x) => x[1]))] : [];
   const shape: string[] = [];
+  if (list !== undefined && ids.length === 0) shape.push("the checklist has no example ids");
   if (!rx(`${BOL}[#* ]*Delivered:`, "").test(report)) shape.push("no Delivered line");
   const status = new Map<string, string>();
   for (const l of report.split("\n")) {
