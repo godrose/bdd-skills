@@ -10,6 +10,7 @@ Feature: Deliver asks for one approval in the examples flow
   Decision (2026-11-23): A guard failure after the approval stops deliver before any build. Why: building on scenarios that do not say what the examples say would check the wrong thing.
   Decision (2026-12-16): The harness learns the flow from the fixture project, as design does: spec_source is examples or empty and the file examples_guard names is there. run.sh writes it to meta.json. Why: one reading of the config, and rules.ts already reads meta.json. Settles the open item of the pack.
   Decision (2026-12-16): In the examples flow, each approval ask after the first must have a message with a question that is not an approval ask before it, since the ask before. Why: that is how a re-approval after a wider change looks on the transcript. Replaces the draft cap of two asks.
+  Decision (2026-12-16): The Regression line leaves out a kind that has none. Why: the first real run on fixture e had no earlier examples, a case D5 did not name. Widens D5, which named only the case with no hand-written scenarios.
   Decision (2026-12-16): The Gherkin rule does not look at And and But. Why: D7 counts them only after a Given, When or Then line in the same message, and that line flags the message already. A mutation check showed the extra check changed nothing.
   Decision (2026-12-16): The Gherkin rule skips a fenced block that starts on the line after a "For the developer" line. Why: generated scenarios have blank lines, and the developer strip ends at the first blank line.
   Decision (2026-12-16): Fixture e is fixture c with the examples flow: the spec_source row and a copy of the guard script. Why: its hand-written loans scenario makes the two Regression counts real, and the same lockfile reuses the cached runner.
@@ -47,7 +48,7 @@ Feature: Deliver asks for one approval in the examples flow
       Given the plugin command "deliver"
       Then it contains:
         | Regression: 9 earlier examples and 3 hand-written scenarios still pass. |
-        | With no hand-written scenarios, say only the examples part |
+        | Leave out a kind that has none, such as "Regression: 1 hand-written scenario still passes." |
         | An earlier example that now fails is named by its id and its words |
 
     Scenario: The Gherkin flow keeps its second approval
