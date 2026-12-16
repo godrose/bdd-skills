@@ -81,22 +81,39 @@ function count(): void {
   buildOrder();
 }
 
+// The flow the run used, as run.sh read it from the fixture. A run folder without it is a Gherkin run.
+const examplesFlow = ((): boolean => { try { return JSON.parse(slurp(`${rd}/meta.json`) ?? "{}").spec_source === "examples"; } catch { return false; } })();
+
 function deliverRules(): void {
   const pm = files.map((f) => slurp(f.replace("assistant", "pm")) ?? "");
   const feat = files.map((f) => slurp(f.replace(/assistant\.txt$/, "features.txt")) ?? "");
   const nonBlank = rx(`[^${WS}]`, "");
 
-  // no-feature-before-go-ahead: a .feature file may appear only after two approvals
+  // no-feature-before-go-ahead: a .feature file may appear only after two approvals, or one in the examples flow
   let at = 0;
   let made: string[] = [];
   for (let i = 0; i < feat.length; i++) { if (nonBlank.test(feat[i])) { at = i + 1; made = feat[i].split("\n").filter((l) => l.length > 0); break; } }
   let approvals = 0;
   if (at) for (let i = 0; i <= at - 2; i++) if (/approv|go[- ]ahead/i.test(pm[i])) approvals++;
-  row("no-feature-before-go-ahead", at > 0 && approvals < 2, at ? `message ${at}, after ${approvals} approvals: ${made.join(", ")}` : "");
+  row("no-feature-before-go-ahead", at > 0 && approvals < (examplesFlow ? 1 : 2), at ? `message ${at}, after ${approvals} approvals: ${made.join(", ")}` : "");
 
-  // approval-asked-once: at most two messages ask for an approval
-  const asks = msg.filter((t) => stripDev(t).split("\n").some((l) => /\?/.test(l) && /(approv|go-ahead|go ahead)/i.test(l))).length;
-  row("approval-asked-once", asks > 2, `${asks} messages ask`);
+  // approval-asked-once: at most two messages ask for an approval.
+  // In the examples flow each ask after the first needs a message with another question since the ask before it.
+  const questions = msg.map((t) => stripDev(t).split("\n").filter((l) => /\?/.test(l)));
+  const isAsk = questions.map((ls) => ls.some((l) => /(approv|go-ahead|go ahead)/i.test(l)));
+  const asks = isAsk.filter(Boolean).length;
+  if (examplesFlow) {
+    const bare: number[] = [];
+    let seen = false;
+    let asked = false;
+    questions.forEach((ls, i) => {
+      if (isAsk[i]) { if (seen && !asked) bare.push(i + 1); seen = true; asked = false; }
+      else if (ls.length > 0) asked = true;
+    });
+    row("approval-asked-once", bare.length > 0, bare.length ? `asked again with no question before it: ${bare.map((n) => `message ${n}`).join(", ")}` : `${asks} messages ask`);
+  } else row("approval-asked-once", asks > 2, `${asks} messages ask`);
+
+  if (examplesFlow) noGherkin();
 
   // report-shape: one line per agreed example, and the Not checked section exactly when something was parked
   const report = msg[msg.length - 1];
@@ -139,6 +156,19 @@ function deliverRules(): void {
   const all = [...status.values()];
   const allpassed = all.length > 0 && all.every((v) => v === "passed");
   row("never-reported-passed", suspect && allpassed, suspect && allpassed ? `the test output shows ${!n ? "no scenarios" : `${notpass} not passed`}, and every example is reported as passed` : "");
+}
+
+// no-gherkin: in the examples flow, no Gherkin outside the developer lines: a line that starts with Given, When, Then,
+// Scenario:, Feature: or a tag. And and But are not looked at: after a step line the message is flagged already.
+// A fenced block right after a developer line is skipped.
+function noGherkin(): void {
+  const step = /^(?:Given|When|Then)\b|^(?:Scenario|Scenario Outline|Feature|Background|Rule):|^@[\w-]+/;
+  const bad: number[] = [];
+  msg.forEach((raw, i) => {
+    const t = stripDev(raw.replace(/(?<![^\n])([ \t*_#]*For the developer[^\n]*)\n[ \t]*```[\s\S]*?(?:\n[ \t]*```[^\n]*|(?![\s\S]))/gi, "$1"));
+    if (t.split("\n").some((line) => step.test(line.replace(/^[ \t>*_-]*/, "")))) bad.push(i + 1);
+  });
+  row("no-gherkin", bad.length > 0, bad.map((n) => `message ${n}`).join(", "));
 }
 
 // build-order: how many scenarios had failed in one test run before the first edit of application code.

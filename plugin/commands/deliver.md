@@ -1,5 +1,5 @@
 ---
-description: "Carry a change from a plain description to verified scenarios in one conversation: discover, design, implement and run, with two light approvals and a report in plain language"
+description: "Carry a change from a plain description to verified scenarios in one conversation: discover, design, implement and run, with one or two light approvals and a report in plain language"
 ---
 
 ## BDD Deliver
@@ -38,7 +38,7 @@ The result is the **checklist of agreed examples**: a numbered list in plain wor
 
 #### Step 2: Design
 
-Invoke the **designer** skill (`bdd:design`) with the checklist. The approved checklist counts as the approval of the examples, so do not ask for it again. Design writes the scenarios, audits step reuse and lints the draft. What the product manager sees at this gate:
+Invoke the **designer** skill (`bdd:design`) with the checklist. The approved checklist counts as the approval of the examples, so do not ask for it again. Design writes the scenarios, audits step reuse and lints the draft. Design decides the flow from **spec_source** and **examples_guard**, as its Spec source says. The examples flow is at the end of this step. In the Gherkin flow, this is what the product manager sees at the gate:
 
 - The scenarios in plain words and as text.
 - One plain sentence on reuse, for example "3 steps are reused and 3 are new", or "there are no steps to reuse yet".
@@ -50,9 +50,17 @@ Name a file in plain words in the rest of the message, such as "the out-of-scope
 
 Wait for the go-ahead. The go-ahead is the second approval, and it can come from either person.
 
-No `.feature` file is written before the go-ahead.
+In the Gherkin flow, no `.feature` file is written before the go-ahead.
 
 If **workflow_mode** is `specify-only`, stop after the go-ahead. Say that the scenarios are specified and not implemented, and give the report for what exists.
+
+**The examples flow.** In the examples flow the approved checklist is the only approval. Design writes the examples file and generates the scenarios after it. Say one line, such as "Generated 4 scenarios from your 4 examples, now building and checking.", and go on to Step 3 without a question. The scenarios, the reuse sentence and the audit table go under "For the developer:". Show the scenario of an example to anyone who asks for it.
+
+- A finding that changes what a scenario proves is one plain question about the behavior, asked alone, as in the Gherkin flow.
+- If the answer changes only the example the question was about, only as the answer said, and the changed example clashes with no other, the answer is the approval. Update that example, and say so in one line, such as "E3 now says a fee of 5." Ask for no approval.
+- If the answer changes more, such as another example, a new example, an example taken out, or a change that now clashes with another example, show only the changed examples and ask for approval once more.
+- If the guard script fails after the approval, stop. Say in plain words what failed and for which example, such as "The scenario for E2 no longer says what E2 says." Build nothing, and put the script's output on a "For the developer:" line.
+- If **workflow_mode** is `specify-only`, stop after generation. Say the one line, list the generated scenarios by example id, and say that nothing was built.
 
 #### Step 3: Implement
 
@@ -128,6 +136,7 @@ Developer note: <anything that was not recorded, anything surprising seen in ste
 - "Couldn't be checked" covers an example whose result was not looked at in step 5 (the Seen line says why), a scenario still tagged `@pending`, a scenario that stays manual-only, a scenario the red-first check marked "not seen red", and any run that executed zero tests. A run of zero tests is never a pass.
 - Each example is in one place. An example named under "Not checked, and what it risks" has `couldn't be checked` on its own line, never `passed`, even when its scenario passed. Say so in the line: `couldn't be checked - the scenario passed, but the result was not looked at`. An example marked `passed` is not named in that section.
 - Name each example by the words the product manager agreed.
+- In the examples flow, the Regression line counts earlier examples and hand-written scenarios apart: "Regression: 9 earlier examples and 3 hand-written scenarios still pass." Leave out a kind that has none, such as "Regression: 1 hand-written scenario still passes." An earlier example that now fails is named by its id and its words, with the decision that was made.
 - Put anything surprising that you saw in step 5 in the developer note, even when it was fixed.
 - Leave the developer note out when there is nothing in it.
 
