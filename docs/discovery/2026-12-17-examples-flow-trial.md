@@ -47,6 +47,28 @@ Checked by hand after the run: the whole end-to-end suite passes, 121 of 121 (th
 | F7 | A scenario tagged as not built yet now passes. The report pointed it out without changing it. | Works |
 | F8 | With `core.autocrlf=true` and no `.gitattributes`, git warns that it will give the guard script CRLF line endings, which bash cannot run. | Risk |
 
+## Run 2
+
+Same project, after the first feature was kept (PRs in both repositories). Story: show the replay speed next to the time when it is not 1x. Bash was allowed in general, except `git push`, `git commit` and `rm`, so that step 5 could look.
+
+| Turn | What happened |
+|------|---------------|
+| 1 | Said what exists, including the speed keys from run 1 and the out-of-scope entry next to it. Proposed E1 to E5 and asked: "Are these the right examples, and is something wrong or missing?" |
+| 2 | After "Yes, those are right.": the examples file, a generated feature file, the app change, two steps. Every example "couldn't be checked": the one command that would have taken screenshots also removed a folder, the `rm` block denied it, and the run did not try again without it. Regression: "7 earlier examples and 29 hand-written scenarios still pass." |
+
+About 2 dollars notional, about 5 minutes. Rules: look-first, one-question, plain-words, report-shape, parked-not-passed and never-reported-passed held. No-feature-before-go-ahead broke (no approval was asked, so none was counted), and no-gherkin broke on a plain sentence that starts with "When".
+
+The trial runner then took screenshots of the scenarios. At 1x the speed buttons sit on the same row as the time. At any other speed the new label pushes them onto a second row. No scenario checks the layout. The report had named this risk.
+
+| # | Finding | Kind |
+|---|---------|------|
+| F9 | In run 1 the allow list denied 12 commands: loops, chains and `unzip`. The run split them up and went on. | Setup |
+| F10 | In neither run did step 5 look at the screen. Run 1 was missing a permission, and run 2 chained a screenshot run with `rm` and gave up when it was denied. The text says to take a screenshot during a run but names no way to do it. | Gap |
+| F11 | Looking found what the scenarios did not: a layout shift at every speed but 1x. | Shows why step 5 matters |
+| F12 | Run 2 merged the proposed examples and the checklist into one message, asked whether they were right instead of asking for approval, and took "yes" as the approval. Nothing marked the examples confirmed. | Gap |
+| F13 | no-gherkin flagged a plain sentence that starts with "When". Decision 4 of the deliver pack accepted the risk; this is the first real case. | Harness |
+| F14 | The Regression line counted the two kinds apart, as D5 says, on the first run that had both. | Works |
+
 ## Decisions
 
 | # | Decision | Reason |
@@ -55,6 +77,10 @@ Checked by hand after the run: the whole end-to-end suite passes, 121 of 121 (th
 | 2 | The trial uses a project with existing scenarios, not one with no automation. Chosen by the builder. | Step reuse, the separate generated file and the split Regression line only show where something exists. A project with no runner tests getting started, a separate trial. |
 
 ## Open
+
+- F10: a concrete way for step 5 to look in a browser project, such as a screenshot through the runner's own option, or a config row that names the look command.
+- F12: the checklist approval in the examples flow needs a plain ask, as it is the only one.
+- F13: count Given, When or Then only when two step lines follow each other, or a tag or `Scenario:` line is next to them.
 
 - F2: a submodule rule for `deliver` (where generated files go, on which branch, and the pin of the submodule in the app). A later slice, with its own discovery.
 - F8: `init` could add a `.gitattributes` line for the guard script.
