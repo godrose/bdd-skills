@@ -11,6 +11,7 @@ Project-level manifest mapping roles to tools, conventions, and skills. Read by 
 | test | `<command to run tests>` |
 | typecheck | `<command to check types / compile with strict warnings; empty to skip>` |
 | show-trace | `<command to view test traces, if available>` |
+| screenshot | `` (optional command that runs the scenarios `{grep}` names, the id tags joined with `\|`, and leaves a picture of each under test_results_dir; `deliver` looks at them; empty to skip) |
 | lint | `<optional project linter for tags, casing, indentation; empty to skip>` |
 
 ## Conventions
