@@ -2,6 +2,33 @@
 
 Releases are tagged `vX.Y.Z`. Before `1.0.0` the plugin can still change in ways that need an edit to your config. The notes say when.
 
+## 0.8.0 (2026-12-17)
+
+Labelled examples can be the source of your scenarios. You approve the examples once, in plain words, and the plugin generates the Gherkin from them and checks that it still says what the examples say. Projects that do not take the guard script keep working as before.
+
+### What you will notice
+
+- **Nothing changes unless you take the guard script. Read this first.** The examples flow runs when `spec_source` is `examples`, or empty, and the guard script is in your project. Without the script every command works as in 0.7.2. `spec_source: gherkin` keeps the old flow for good.
+- **`/bdd:init` offers the examples guard script.** It asks first, downloads `scripts/examples.sh` from this repository at tag `v0.8.0`, checks its SHA-256 and only then puts it at `scripts/bdd/examples.sh`. A "no" sets `spec_source` to `gherkin`. A failed download writes nothing, and the next run offers it again. It is offered on an existing config too.
+- **`design` generates scenarios from an examples file.** In the examples flow it writes `<slug>.examples.md` (one labelled example per line, `E1.`, `E2.` and so on) after your one approval, and generates `<slug>.feature`, a file of its own with a "Generated from" first line. Each scenario carries `@example-E<n>` and two hashes, `@src-` and `@gen-`. It never writes a generated scenario into a hand-written feature file. The scenarios are shown only under "For the developer:".
+- **A lint that allows only lowercase tags rejects `@example-E1`.** If your gherkin-lint `allowed-tags` pattern is lowercase only, add `^@example-E[0-9]+$` to it.
+- **`deliver` asks for one approval in the examples flow.** The checklist of examples is the only one, asked in plain words. Then one line, such as "Generated 4 scenarios from your 4 examples, now building and checking", and no question. An answer that changes only the example asked about, as worded, is the approval. A wider change is shown and approved again. If the guard script fails after the approval, `deliver` stops and builds nothing. In `specify-only` it stops after generation. The Gherkin flow keeps its two approvals.
+- **The Regression line counts the two kinds apart:** "Regression: 7 earlier examples and 29 hand-written scenarios still pass." A kind with none is left out.
+- **`screenshot` row (new, optional).** A command that runs the scenarios `{grep}` names and leaves a picture of each under `test_results_dir`. Step 5 of `deliver` runs it and looks at the pictures, and takes a picture that disagrees once more before it counts. Without the row it writes no screenshot command of its own: the examples on a screen are reported as not looked at, and a developer line names the row. `/bdd:init --detect` proposes the row for Playwright and shows the one config line that turns screenshots on. It never edits the Playwright config.
+- **Feature files in a git submodule get a branch there.** Before the first write into a feature folder inside a submodule that has no branch, or is on its default branch, `design`, `implement` and `triage` create `bdd/<story-slug>` in the submodule and say so. Nothing is committed. The `deliver` report says that the app's pin to the submodule moves only after that change is merged.
+- **`discover` writes no examples file.** `design` writes it, after the approval.
+
+### Project-file installs
+
+- Re-run `install.sh` to get the changed commands and the template. It copies the guard script to `.claude/scripts/examples.sh` and points the `examples_guard` row there. `bdd-config.md` is never overwritten. No row is required: a config without `spec_source`, `examples_guard` or `screenshot` uses the defaults.
+
+### Repo
+
+- The guard script `scripts/examples.sh` checks ids, values and hashes mechanically. `init` pins it to a tag and a SHA-256, and only a release moves the pin: `tests/check_release.sh` checks it.
+- The flow harness has fixture `e` (the examples flow), records the flow in `meta.json`, and counts `no-gherkin`. `report-shape` takes the agreed examples from the checklist.
+- Two real runs on a project with existing scenarios in a specs submodule: `docs/discovery/2026-12-17-examples-flow-trial.md`.
+- About 866 scenarios in `specs/features`.
+
 ## 0.7.2 (2026-11-15)
 
 `/bdd:implement` goes back to writing test code only, and `/bdd:deliver` builds the feature in your app. This undoes what 0.7.1 said about `implement`. Nothing in your `bdd-config.md` needs to change, and one row is new and optional.
