@@ -34,7 +34,7 @@ If the behavior already exists, discovery turns the description into scenarios f
 
 The result is the **checklist of agreed examples**: a numbered list in plain words (`E1`, `E2` and so on), each marked confirmed. List what the product manager described or confirmed. An existing scenario that nobody asked about is not an example: leave it out of the checklist. The report counts it on the Regression line. An agreed example that an existing scenario already covers stays an example. Show it to the product manager.
 
-**Do not go on until the product manager has approved the checklist.** This is the first approval. If the session ends before the examples are approved, nothing is written.
+**Do not go on until the product manager has approved the checklist.** This is the first approval, and in the examples flow the only one. Ask for the approval in plain words, such as "Do you approve this checklist?". A yes to examples you proposed while still asking about them is an answer, not the approval: mark those examples confirmed, show the checklist and ask for the approval. If the session ends before the examples are approved, nothing is written.
 
 #### Step 2: Design
 
@@ -80,7 +80,7 @@ Passing scenarios do not show that they describe what a person sees. A passing r
 
 Before the report, look at the real result of every new or changed example, by the means its layer offers. Use the same data the scenarios use. Look with the means the project already has, such as a script or the command its README names, and not with a command you write yourself. A command you write may need approval that the product manager cannot give. If you cannot run it, the example was not looked at: say so, and put the command on a "For the developer:" line. Never ask the product manager to approve a command. Say what you ran in plain words, such as "ran the real export", and put the command on a "For the developer:" line.
 
-- **A screen.** Open the app on that data and look at each page the change touches. In a browser-driven project, take a screenshot during a run of the scenario, or use the project's own way to start the app, and read it. Compare it with the agreed examples: every value, status and row the change touches, and anything the page shows that no scenario names, such as an empty field or a leftover label.
+- **A screen.** Look at each page the change touches, on the same data. In a browser-driven project, run the **screenshot** command with `{grep}` replaced by the id tags of the new or changed scenarios, joined with `|`, and read the pictures it wrote under **test_results_dir**. With no **screenshot** row, do not write a screenshot command of your own: report each example on a screen as couldn't be checked, not looked at, and name the **screenshot** row on a "For the developer:" line. In a project with no browser runner, use the project's own way to start the app. When a picture disagrees with an agreed example, run the command once more for that scenario. If the new picture still disagrees, it is a difference, and the rules below apply. Put both pictures on a "For the developer:" line. Compare each picture with the agreed examples: every value, status and row the change touches, and anything the page shows that no scenario names, such as an empty field or a leftover label.
 - **No screen.** For an API or a service, make a real request to the running system and read the response. For stored data, read the stored record. For a background job, read the log or the record it writes. Compare it with the agreed examples in the same way.
 - **Declared against seen.** For every state that a scenario's data declares, such as a status or a flag, check that the system still shows it once it is running. A fixture can declare a state that the system changes at once. The scenario then passes while it describes something that never happens.
 
@@ -155,4 +155,5 @@ Developer note: <anything that was not recorded, anything surprising seen in ste
 - No **requirements-sync** role: work from the text you were given.
 - No **feature-builder**: build it yourself, as Step 3 says.
 - No **build_order**: `all-first`.
+- No **screenshot**: nothing is looked at on a screen, as Step 5 says.
 - No **workflow_mode**: `specify-and-implement`.

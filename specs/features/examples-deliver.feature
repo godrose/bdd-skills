@@ -10,7 +10,9 @@ Feature: Deliver asks for one approval in the examples flow
   Decision (2026-11-23): A guard failure after the approval stops deliver before any build. Why: building on scenarios that do not say what the examples say would check the wrong thing.
   Decision (2026-12-16): The harness learns the flow from the fixture project, as design does: spec_source is examples or empty and the file examples_guard names is there. run.sh writes it to meta.json. Why: one reading of the config, and rules.ts already reads meta.json. Settles the open item of the pack.
   Decision (2026-12-16): In the examples flow, each approval ask after the first must have a message with a question that is not an approval ask before it, since the ask before. Why: that is how a re-approval after a wider change looks on the transcript. Replaces the draft cap of two asks.
+  Decision (2026-12-17): The checklist approval is asked in plain words, and a yes to proposed examples is an answer, not the approval. Why: a real run proposed examples, asked whether they were right, and took the yes as the approval. In the examples flow that is the only approval (F12 of the trial pack).
   Decision (2026-12-16): The Regression line leaves out a kind that has none. Why: the first real run on fixture e had no earlier examples, a case D5 did not name. Widens D5, which named only the case with no hand-written scenarios.
+  Decision (2026-12-17): A Given, When or Then line counts as Gherkin only next to another step line. A Scenario, Feature, Background or Rule line, or a tag, counts on its own. Why: a real run started a plain sentence with "When" and the rule flagged it (F13 of the trial pack). Steps come in groups, a sentence does not. Narrows the rule of 2026-12-16 below.
   Decision (2026-12-16): The Gherkin rule does not look at And and But. Why: D7 counts them only after a Given, When or Then line in the same message, and that line flags the message already. A mutation check showed the extra check changed nothing.
   Decision (2026-12-16): The Gherkin rule skips a fenced block that starts on the line after a "For the developer" line. Why: generated scenarios have blank lines, and the developer strip ends at the first blank line.
   Decision (2026-12-16): Fixture e is fixture c with the examples flow: the spec_source row and a copy of the guard script. Why: its hand-written loans scenario makes the two Regression counts real, and the same lockfile reuses the cached runner.
@@ -23,6 +25,12 @@ Feature: Deliver asks for one approval in the examples flow
         | In the examples flow the approved checklist is the only approval |
         | Generated 4 scenarios from your 4 examples, now building and checking. |
         | go on to Step 3 without a question |
+
+    Scenario: The checklist approval is asked for in plain words, and a yes to proposed examples is not it
+      Given the plugin command "deliver"
+      Then it contains:
+        | Ask for the approval in plain words, such as "Do you approve this checklist?" |
+        | A yes to examples you proposed while still asking about them is an answer, not the approval |
 
     Scenario: An answer that changes only the asked example is the approval
       Given the plugin command "deliver"
@@ -228,6 +236,43 @@ Feature: Deliver asks for one approval in the examples flow
       And the assistant says:
         """
         @example-E2 is the one that changed.
+        """
+      And the assistant ends with the clean report
+      When the harness plays the conversation
+      Then the rule "no-gherkin" is broken
+
+    Scenario: A plain sentence that starts with When
+      Given the harness runs deliver on fixture "e"
+      And the assistant says the checklist and then the note
+      And the assistant says:
+        """
+        The story as I understand it:
+        When the replay speed is anything but 1x, the player shows that speed next to the time.
+        At 1x nothing extra appears.
+        """
+      And the assistant ends with the clean report
+      When the harness plays the conversation
+      Then the rule "no-gherkin" is held
+
+    Scenario: Two step lines in a row
+      Given the harness runs deliver on fixture "e"
+      And the assistant says the checklist and then the note
+      And the assistant says:
+        """
+        When the admin opens the recording
+        Then the speed reads 2x
+        """
+      And the assistant ends with the clean report
+      When the harness plays the conversation
+      Then the rule "no-gherkin" is broken
+
+    Scenario: An And line and then a Then line
+      Given the harness runs deliver on fixture "e"
+      And the assistant says the checklist and then the note
+      And the assistant says:
+        """
+        And the member opens the loans page
+        Then the notice shows 3 days late
         """
       And the assistant ends with the clean report
       When the harness plays the conversation

@@ -61,7 +61,7 @@ To set `spec_source`, change the value cell of that row only, using `"Edit"`. Wh
 
 ### Detect
 
-1. **Find the placeholder rows.** In the Tooling and Conventions tables, or the two placeholder roles in the Skill Roles table, collect the rows whose value is still in `<...>` form. Never change a row that already has a value, whatever it is: a command, a path, a default, or a note in `_(...)_` form. The one exception is `decision_log`: see Hints. Always run the audit (see Audit below) first, whether or not any row is a placeholder. If no row is a placeholder, report the audit result, say there is nothing to propose, and stop.
+1. **Find the placeholder rows.** In the Tooling and Conventions tables, or the two placeholder roles in the Skill Roles table, collect the rows whose value is still in `<...>` form. Also collect **screenshot** while it is empty or missing (see step 4). Never change a row that already has a value, whatever it is: a command, a path, a default, or a note in `_(...)_` form. The one exception is `decision_log`: see Hints. Always run the audit (see Audit below) first, whether or not any row is a placeholder. If no row is a placeholder, report the audit result, say there is nothing to propose, and stop.
 
 2. **Inspect the project, read-only.** Look at the build and package files (for example `package.json` scripts, `*.sln`, `*.csproj`, `pom.xml`, `go.mod`), the test framework config, the CI workflow files (for example `.github/workflows/`), the README and `CLAUDE.md`, and the `.feature` files and step definitions. CI workflow files are often the best source for the commands. Do not run the project's commands, builds or tests.
 
@@ -78,6 +78,7 @@ To set `spec_source`, change the value cell of that row only, using `"Edit"`. Wh
    - Step code can sit in more than one folder (for example an intent layer and an adapter layer). Propose **steps_dir** as one path, or several comma-separated, each with its evidence.
    - If a command is for another platform than this machine (for example a `.bat` script on macOS), say so in a note.
    - Note anything that stops a command from working locally (a private dependency, a service that must be running).
+   - **screenshot** is proposed even though it starts empty, and also when the config has no such row: then add the row to the Tooling table, after `show-trace`, once it is approved. Propose it only while it is empty or missing. When `package.json` lists `@playwright/test`, propose `BDD_LOOK=1 npx playwright test -c <config_file> --grep "{grep}"` with the project's config file in place of `<config_file>`, and show in a note the one line the developer adds to the `use` block of the Playwright config: `screenshot: process.env.BDD_LOOK ? 'on' : 'only-on-failure'`. Never edit the Playwright config. If the config already sets `screenshot` to `'on'`, the note is not needed. For any other runner, leave the **screenshot** row empty and say nothing about it.
 
 5. **Ask what to write.** Show the table and the notes. Then ask which rows to write: the high and medium rows, all proposed rows, or a list the user picks. This command writes nothing until the user answers. Rows marked `unknown` are never written. For each important row that is `unknown` (`test`, `features_dir`, `steps_dir`), ask the user for a value, or leave the placeholder.
 
