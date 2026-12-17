@@ -1,0 +1,8 @@
+# Breaks of the screenshot row for step 5 of deliver. Run with --cmd 'NODE_OPTIONS="--import tsx" npx cucumber-js --tags @step5-screenshot'.
+template row gone	plugin/bdd-config.template.md	s~\| screenshot \| `` \([^\n]*\n~~
+step 5 does not read the pictures	plugin/commands/deliver.md	s~, and read the pictures it wrote under \*\*test_results_dir\*\*~~
+step 5 improvises a command	plugin/commands/deliver.md	s~With no \*\*screenshot\*\* row, do not write a screenshot command of your own~With no **screenshot** row, write a screenshot command of your own~
+step 5 no retake	plugin/commands/deliver.md	s~run the command once more for that scenario\. If the new picture still disagrees, it is a difference~it is a difference~
+init edits the Playwright config	plugin/commands/init.md	s~Never edit the Playwright config\. ~~
+init proposes for every runner	plugin/commands/init.md	s~For any other runner, leave the \*\*screenshot\*\* row empty and say nothing about it\.~~
+README row gone	README.md	s~\| `screenshot` \| none \|[^\n]*\n~~
