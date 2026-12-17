@@ -46,6 +46,10 @@ In the examples flow the source is the examples file, `<features_dir>/<slug>.exa
 
 Phase 5 then implements the generated scenarios as usual.
 
+### Feature folder in a submodule
+
+Before the first write into **features_dir** in a run, run `git -C <features_dir> rev-parse --show-superproject-working-tree`. It prints a path only when the folder is inside a git submodule. With no path, skip this section. Inside a submodule, look at its branch with `git -C <features_dir> branch --show-current`. With no branch, or on the submodule's default branch (the one its `origin/HEAD` names, usually `main`), create `bdd/<story-slug>` in the submodule from where it is checked out, and say so in one line that names the submodule and the branch. If `bdd/<story-slug>` already exists in the submodule, check it out and say so in the same line. On any other branch of the submodule, stay on it and say nothing about branches. Commit nothing, in the submodule or in the app.
+
 ### Workflow
 
 #### Phase 1: Understand the Requirements

@@ -38,7 +38,7 @@ Take the discussion about a story and turn it into reviewed changes: scenario ed
 
 5. **Wait.** The skill writes nothing until the builder approves each item. Ask per item.
 
-6. **Write the approved items.**
+6. **Write the approved items.** Before the first `.feature` edit, follow Feature folder in a submodule in `bdd:design`.
    - Take `fp` from `"${CLAUDE_PLUGIN_ROOT}"/scripts/decisions.sh fingerprint <spec-id> --features <features_dir>`. Compute it after the scenario is written.
    - Add the spec id tag (`@<scenario_id_prefix><slug>`) to a legacy scenario the first time a decision touches it.
    - Append records to `<decisions_dir>/<story>.jsonl`, one JSON object per line. Never edit an existing line.

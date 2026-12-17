@@ -132,7 +132,7 @@ At the start of a run, if a file under the **steps_dir** has uncommitted changes
 
 #### Phase 3: Full Scenario Verification
 
-After the verifier reports PASS for a scenario from an approved spec, remove the unautomated tag (the **unautomated_tag** row, default `@pending`) from it. If an **automated_tag** is configured, add it. Do this only after the verifier step below has passed. Never touch spec id tags (`@<scenario_id_prefix>...`). If implementing changes a scenario's text, say that its fingerprint will drift and that a `rewords` record is needed when the decision log is on.
+Before a tag edit in a `.feature` file, follow Feature folder in a submodule in `bdd:design`. After the verifier reports PASS for a scenario from an approved spec, remove the unautomated tag (the **unautomated_tag** row, default `@pending`) from it. If an **automated_tag** is configured, add it. Do this only after the verifier step below has passed. Never touch spec id tags (`@<scenario_id_prefix>...`). If implementing changes a scenario's text, say that its fingerprint will drift and that a `rewords` record is needed when the decision log is on.
 
 A verifier verdict of "no tests ran" or "executed count unknown" is a FAIL: do not change any tag.
 

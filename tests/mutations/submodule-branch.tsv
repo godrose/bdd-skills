@@ -1,0 +1,7 @@
+# Breaks of the submodule branch rule. Run with --cmd 'NODE_OPTIONS="--import tsx" npx cucumber-js --tags @submodule-branch'.
+design rule gone	plugin/commands/design.md	s~### Feature folder in a submodule[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*\n~~
+design commits	plugin/commands/design.md	s~ Commit nothing, in the submodule or in the app\.~ Commit the files in the submodule.~
+design branches on any branch	plugin/commands/design.md	s~On any other branch of the submodule, stay on it and say nothing about branches\. ~~
+implement skips the rule	plugin/commands/implement.md	s~Before a tag edit in a `\.feature` file, follow Feature folder in a submodule in `bdd:design`\. ~~
+triage skips the rule	plugin/commands/triage.md	s~ Before the first `\.feature` edit, follow Feature folder in a submodule in `bdd:design`\.~~
+deliver report omits the pin	plugin/commands/deliver.md	s~- When the feature files sit in a submodule[^\n]*\n~~

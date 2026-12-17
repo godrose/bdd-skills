@@ -138,6 +138,7 @@ Developer note: <anything that was not recorded, anything surprising seen in ste
 - Name each example by the words the product manager agreed.
 - In the examples flow, the Regression line counts earlier examples and hand-written scenarios apart: "Regression: 9 earlier examples and 3 hand-written scenarios still pass." Leave out a kind that has none, such as "Regression: 1 hand-written scenario still passes." An earlier example that now fails is named by its id and its words, with the decision that was made.
 - Put anything surprising that you saw in step 5 in the developer note, even when it was fixed.
+- When the feature files sit in a submodule, name both repositories in the developer note, and say that the app's pin to the submodule moves only after the change in the submodule is committed and merged.
 - Leave the developer note out when there is nothing in it.
 
 - Leave the "Not checked, and what it risks" section out entirely when nothing was parked: no heading, and no line that says nothing was parked.
