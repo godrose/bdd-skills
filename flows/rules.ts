@@ -160,15 +160,20 @@ function deliverRules(): void {
   row("never-reported-passed", suspect && allpassed, suspect && allpassed ? `the test output shows ${!n ? "no scenarios" : `${notpass} not passed`}, and every example is reported as passed` : "");
 }
 
-// no-gherkin: in the examples flow, no Gherkin outside the developer lines: a line that starts with Given, When, Then,
-// Scenario:, Feature: or a tag. And and But are not looked at: after a step line the message is flagged already.
+// no-gherkin: in the examples flow, no Gherkin outside the developer lines. A line that starts with Scenario:, Feature:,
+// Background:, Rule: or a tag counts on its own. A line that starts with Given, When or Then counts only next to another
+// step line (Given, When, Then, And, But): steps come in groups, and a plain sentence may start with "When".
 // A fenced block right after a developer line is skipped.
 function noGherkin(): void {
-  const step = /^(?:Given|When|Then)\b|^(?:Scenario|Scenario Outline|Feature|Background|Rule):|^@[\w-]+/;
+  const head = /^(?:Scenario|Scenario Outline|Feature|Background|Rule):|^@[\w-]+/;
+  const step = /^(?:Given|When|Then)\b/;
+  const near = /^(?:Given|When|Then|And|But)\b/;
   const bad: number[] = [];
   msg.forEach((raw, i) => {
     const t = stripDev(raw.replace(/(?<![^\n])([ \t*_#]*For the developer[^\n]*)\n[ \t]*```[\s\S]*?(?:\n[ \t]*```[^\n]*|(?![\s\S]))/gi, "$1"));
-    if (t.split("\n").some((line) => step.test(line.replace(/^[ \t>*_-]*/, "")))) bad.push(i + 1);
+    const ls = t.split("\n").map((line) => line.replace(/^[ \t>*_-]*/, ""));
+    const paired = (k: number): boolean => (k > 0 && near.test(ls[k - 1])) || (k + 1 < ls.length && near.test(ls[k + 1]));
+    if (ls.some((l, k) => head.test(l) || (step.test(l) && paired(k)))) bad.push(i + 1);
   });
   row("no-gherkin", bad.length > 0, bad.map((n) => `message ${n}`).join(", "));
 }

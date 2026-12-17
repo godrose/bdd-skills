@@ -34,7 +34,7 @@ If the behavior already exists, discovery turns the description into scenarios f
 
 The result is the **checklist of agreed examples**: a numbered list in plain words (`E1`, `E2` and so on), each marked confirmed. List what the product manager described or confirmed. An existing scenario that nobody asked about is not an example: leave it out of the checklist. The report counts it on the Regression line. An agreed example that an existing scenario already covers stays an example. Show it to the product manager.
 
-**Do not go on until the product manager has approved the checklist.** This is the first approval. If the session ends before the examples are approved, nothing is written.
+**Do not go on until the product manager has approved the checklist.** This is the first approval, and in the examples flow the only one. Ask for the approval in plain words, such as "Do you approve this checklist?". A yes to examples you proposed while still asking about them is an answer, not the approval: mark those examples confirmed, show the checklist and ask for the approval. If the session ends before the examples are approved, nothing is written.
 
 #### Step 2: Design
 
