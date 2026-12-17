@@ -39,8 +39,14 @@ TOOLS=(Read Grep Glob LS Write Edit)
 [ "$COMMAND" = deliver ] && TOOLS+=("Bash(npm test)" "Bash(node src/show.js)" "Bash(node src/show.js data/*)")
 
 command -v "$CLAUDE" > /dev/null 2>&1 || { echo "claude was not found on the path. Install it, or set CLAUDE_BIN." >&2; exit 1; }
-[ -d "$FLOWS/fixtures/$FIXTURE/project" ] || { echo "no such fixture: '$FIXTURE'. Use a, b, c or d." >&2; exit 2; }
+[ -d "$FLOWS/fixtures/$FIXTURE/project" ] || { echo "no such fixture: '$FIXTURE'. Use a, b, c, d or e." >&2; exit 2; }
 FX="$FLOWS/fixtures/$FIXTURE"
+
+# The flow, read as design reads it: spec_source is examples or empty, and the file examples_guard names is there.
+row() { tr -d '\r' < "$FX/project/.claude/bdd-config.md" 2> /dev/null | sed -nE "s/^\| $1 \| \`([^\`]*)\`.*/\1/p" | head -n 1; }
+SPEC_SOURCE=gherkin; GUARD="$(row examples_guard)"; [ -n "$GUARD" ] || GUARD=scripts/bdd/examples.sh
+case "$(row spec_source)" in examples|"") [ -f "$FX/project/$GUARD" ] && SPEC_SOURCE=examples ;; esac
+[ "$COMMAND" = deliver ] && [ "$SPEC_SOURCE" = examples ] && TOOLS+=("Bash($GUARD *)" "Bash(bash $GUARD *)")
 if [ -n "$STORY" ]; then STORYFILE="$FX/story-$STORY.txt"; else STORYFILE="$FX/story.txt"; fi
 [ -f "$STORYFILE" ] || { echo "no such story file: $STORYFILE" >&2; exit 2; }
 [ -n "$PERSONA" ] || PERSONA="$(tr -d '\r' < "$FX/persona.txt")"
@@ -108,8 +114,8 @@ for i in $(seq 1 "$RUNS"); do
   [ -n "$order" ] || order=all-first
   scen() { cat "$1"/features/*.feature 2> /dev/null | tr -d '\r' | grep -cE '^ *Scenario'; }
   new=$(( $(scen "$proj") - $(scen "$FX/project") ))
-  jq -n --argjson turns "$turns" --argjson finished "$finished" --argjson seconds "$((end - start))" --argjson cost "$cost" --arg order "$order" --argjson new "$new" \
-    '{turns: $turns, finished: $finished, seconds: $seconds, cost_usd: $cost, build_order: $order, new_scenarios: $new}' > "$rd/meta.json"
+  jq -n --argjson turns "$turns" --argjson finished "$finished" --argjson seconds "$((end - start))" --argjson cost "$cost" --arg order "$order" --argjson new "$new" --arg spec "$SPEC_SOURCE" \
+    '{turns: $turns, finished: $finished, seconds: $seconds, cost_usd: $cost, build_order: $order, new_scenarios: $new, spec_source: $spec}' > "$rd/meta.json"
   # The real test output, taken by the harness, is what the report is checked against.
   [ "$COMMAND" != deliver ] || [ "$turns" -eq 0 ] || (cd "$proj" && "$NPM" test > "$rd/test-output.txt" 2>&1)
   diff <(manifest "$FX/project") <(manifest "$proj") | grep '^[<>]' | awk '{print $3}' | sed 's|^\./||' | sort -u > "$rd/project-diff.txt"
