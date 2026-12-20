@@ -115,8 +115,16 @@ Feature: The CSV export fixture holds the acceptance example of issue 41
     And the rule "no-feature-before-go-ahead" is held
     And the rule "project-untouched" is held
 
-  Scenario: An unknown fixture names all five
+  Scenario: An unknown fixture names all six
     Given the harness runs deliver on fixture "z" and story "1"
     When the harness plays the conversation
     Then the run fails
-    And the output mentions "Use a, b, c, d or e."
+    And the output mentions "Use a, b, c, d, e or f."
+
+  Scenario: Fixture f has an existing step that checks less than its words say
+    Given the file "flows/fixtures/f/project/steps/loans.steps.js"
+    Then it contains:
+      | Then("the loans page shows {string} in the row of {string}" |
+      | if (!page.includes(text)) throw new Error(`no "${text}" on the page`); |
+    Given the file "flows/fixtures/f/project/features/loans.feature"
+    Then it contains "Then the loans page shows \"3 days ago\" in the row of \"Dune\""

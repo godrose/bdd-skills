@@ -1,0 +1,1 @@
+When a loan is overdue, the member should see how many days late it is in that book's row on their loans page.
