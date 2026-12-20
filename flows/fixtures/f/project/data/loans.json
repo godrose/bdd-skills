@@ -1,0 +1,4 @@
+[
+  { "id": 1, "book": "Dune", "borrowedDaysAgo": 20, "status": "open" },
+  { "id": 2, "book": "Emma", "borrowedDaysAgo": 3, "status": "open" }
+]

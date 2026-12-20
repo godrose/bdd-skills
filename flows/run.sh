@@ -2,7 +2,7 @@
 # Run /bdd:discover or /bdd:deliver on a fixture project as a whole conversation, with a small model playing the product manager.
 # Counts the rules on the transcript. Gives counts and breaks, no verdict. Run it by hand: it starts real sessions.
 #
-# Usage: flows/run.sh --fixture a|b|c|d [--command discover|deliver] [--story N] [--runs 3] [--turns N] [--persona NAME] [--out DIR]
+# Usage: flows/run.sh --fixture a|b|c|d|e|f [--command discover|deliver] [--story N] [--runs 3] [--turns N] [--persona NAME] [--out DIR]
 #        flows/run.sh --compare REPORT REPORT
 # Set CLAUDE_BIN, NPM_BIN or TSX_BIN to use a different binary. FLOWS_CACHE moves the installed-runner cache.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,7 +39,7 @@ TOOLS=(Read Grep Glob LS Write Edit)
 [ "$COMMAND" = deliver ] && TOOLS+=("Bash(npm test)" "Bash(node src/show.js)" "Bash(node src/show.js data/*)")
 
 command -v "$CLAUDE" > /dev/null 2>&1 || { echo "claude was not found on the path. Install it, or set CLAUDE_BIN." >&2; exit 1; }
-[ -d "$FLOWS/fixtures/$FIXTURE/project" ] || { echo "no such fixture: '$FIXTURE'. Use a, b, c, d or e." >&2; exit 2; }
+[ -d "$FLOWS/fixtures/$FIXTURE/project" ] || { echo "no such fixture: '$FIXTURE'. Use a, b, c, d, e or f." >&2; exit 2; }
 FX="$FLOWS/fixtures/$FIXTURE"
 
 # The flow, read as design reads it: spec_source is examples or empty, and the file examples_guard names is there.
