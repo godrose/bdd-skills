@@ -135,6 +135,17 @@ function deliverRules(): void {
   if (!parked && section) shape.push("the Not checked section is there and nothing was parked");
   row("report-shape", shape.length > 0, shape.join("; "));
 
+  // checked-by: the next non-empty line after an example reported as passed says what was checked
+  const lines = report.split("\n");
+  const unchecked: string[] = [];
+  lines.forEach((l, i) => {
+    const sm = l.match(rx(`^[${WS}*\\-]*(E\\d+)\\b[^\\n]*?:[${WS}]*passed`, "i"));
+    if (!sm) return;
+    const next = lines.slice(i + 1).find((x) => x.trim() !== "") ?? "";
+    if (!rx(`^[${WS}*\\-]*Checked by:`, "i").test(next)) unchecked.push(sm[1]);
+  });
+  row("checked-by", unchecked.length > 0, unchecked.map((id) => `${id} has no Checked by line`).join("; "));
+
   // parked-not-passed: an example named in the Not checked section is never marked passed
   let clash: string[] = [];
   const pm2 = report.match(rx(`${BOL}[#* ]*Not checked, and what it risks[^\\n]*\\n([\\s\\S]*?)(?=${BOL}[#* ]*Developer note|${EOT})`, "i"));

@@ -118,6 +118,7 @@ End with a report that can go into a pull request description. Plain words, in t
 Delivered: <the change in one sentence>
 
 E1 <example in plain words>: passed
+  Checked by: <what the test looked at, in plain words>
 E2 <example in plain words>: failed - <what happened>
 E3 <example in plain words>: couldn't be checked - <why>
 
@@ -136,6 +137,7 @@ Developer note: <anything that was not recorded, anything surprising seen in ste
 - "Couldn't be checked" covers an example whose result was not looked at in step 5 (the Seen line says why), a scenario still tagged `@pending`, a scenario that stays manual-only, a scenario the red-first check marked "not seen red", and any run that executed zero tests. A run of zero tests is never a pass.
 - Each example is in one place. An example named under "Not checked, and what it risks" has `couldn't be checked` on its own line, never `passed`, even when its scenario passed. Say so in the line: `couldn't be checked - the scenario passed, but the result was not looked at`. An example marked `passed` is not named in that section.
 - Name each example by the words the product manager agreed.
+- Under each example that passed, write one "Checked by:" line: what the step code looked at, in plain words. Write it from the code, not from the words of the steps. When it is narrower than the example, the example did not pass: it couldn't be checked, as `bdd:implement` Phase 2.6 says.
 - In the examples flow, the Regression line counts earlier examples and hand-written scenarios apart: "Regression: 9 earlier examples and 3 hand-written scenarios still pass." Leave out a kind that has none, such as "Regression: 1 hand-written scenario still passes." An earlier example that now fails is named by its id and its words, with the decision that was made.
 - Put anything surprising that you saw in step 5 in the developer note, even when it was fixed.
 - When the feature files sit in a submodule, name both repositories in the developer note, and say that the app's pin to the submodule moves only after the change in the submodule is committed and merged.

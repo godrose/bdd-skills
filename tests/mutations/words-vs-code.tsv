@@ -1,0 +1,14 @@
+# Breaks of the words-against-code audit and the Checked by line. Run with --cmd 'NODE_OPTIONS="--import tsx" npx cucumber-js --tags @words-vs-code'.
+implement phase gone	plugin/commands/implement.md	s~#### Phase 2\.6: Words against code~#### Phase 2.6~
+implement edits reused steps	plugin/commands/implement.md	s~Never edit a reused step for a gap, because other scenarios use it\. ~~
+implement skips red-first after a fix	plugin/commands/implement.md	s~make the code check it, then run Phase 2\.5 again for that scenario~make the code check it~
+implement passes an uncheckable gap	plugin/commands/implement.md	s~When the missing part has no reliable check, leave the code as it is: `deliver` reports the example as couldn't be checked\.~~
+implement asks again in the examples flow	plugin/commands/implement.md	s~The example did not change, so no new approval is asked\.~Ask for the approval again.~
+implement no new approval in gherkin	plugin/commands/implement.md	s~In the Gherkin flow, show the changed scenario and ask for its approval again before you go on with it\.~~
+implement no words line	plugin/commands/implement.md	s~`Words: every Then step checks what it says`~`Words: ok`~
+design pass C ignores words	plugin/commands/design.md	s~ Also compare the step's own words with what it asserts[^\n]*a mismatch\.~~
+deliver shape has no checked by	plugin/commands/deliver.md	s~  Checked by: <what the test looked at, in plain words>[\r]?\n~~
+deliver writes from the words	plugin/commands/deliver.md	s~Write it from the code, not from the words of the steps\.~Write it from the words of the steps.~
+rule never breaks	flows/rules.ts	s~row\("checked-by", unchecked\.length > 0~row("checked-by", false~
+rule always breaks	flows/rules.ts	s~if \(!rx\(`\^\[\$\{WS\}\*\\\\-\]\*Checked by:`, "i"\)\.test\(next\)\) ~~
+rule counts failed examples	flows/rules.ts	s~\(E\\\\d\+\)\\\\b\[\^\\\\n\]\*\?:\[\$\{WS\}\]\*passed`~(E\\\\d+)\\\\b[^\\\\n]*?:[${WS}]*(?:passed|couldn't)`~
