@@ -130,6 +130,18 @@ Report one line per scenario: `Red-first: natural, failed in <step>: <short mess
 
 At the start of a run, if a file under the **steps_dir** has uncommitted changes you did not make, list them before you begin. One of them may be a break left behind by an interrupted run. Do not revert anything yourself.
 
+#### Phase 2.6: Words against code
+
+A green that was seen red can still check less than its words say: "the speed next to the time reads 2×" can pass when its code only checks that a 2× label exists somewhere on the page. Run this once per scenario, after Phase 2.5.
+
+1. For each `Then` step of the scenario, new or reused, read its code and list the things its words name: a value, a place, an order, a count or a state. `Given` and `When` steps are not audited.
+2. For each named thing, find the assertion in the code that checks it. Follow a helper the step calls.
+3. **A gap in a step written in this run:** make the code check it, then run Phase 2.5 again for that scenario.
+4. **A gap in a reused step:** Never edit a reused step for a gap, because other scenarios use it. Leave it as it is and add one `Then` line with a new step that checks the missing part, such as `And the speed sits next to the time`. That changes the scenario. In the examples flow, generate that scenario again from the same example and stamp both hashes again, and say so in one line. The example did not change, so no new approval is asked. In the Gherkin flow, show the changed scenario and ask for its approval again before you go on with it. Then implement the new step as in Phase 2, and run Phase 2.5 again.
+5. When the missing part has no reliable check, leave the code as it is: `deliver` reports the example as couldn't be checked. Example: "reads clearly".
+
+Report one line per scenario, after its red-first line: `Words: every Then step checks what it says`, or for each gap `Words: "<phrase>" in <step> was not checked - <fixed in the code, added step "<new step>", or no reliable check>`.
+
 #### Phase 3: Full Scenario Verification
 
 Before a tag edit in a `.feature` file, follow Feature folder in a submodule in `bdd:design`. After the verifier reports PASS for a scenario from an approved spec, remove the unautomated tag (the **unautomated_tag** row, default `@pending`) from it. If an **automated_tag** is configured, add it. Do this only after the verifier step below has passed. Never touch spec id tags (`@<scenario_id_prefix>...`). If implementing changes a scenario's text, say that its fingerprint will drift and that a `rewords` record is needed when the decision log is on.

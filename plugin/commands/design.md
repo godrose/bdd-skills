@@ -75,7 +75,7 @@ If a discovery pack is given and its Readiness says it is not ready, say so and 
      - Negation: "does not equal X" / "should not match X" / "differs from X"
      - Action verbs: "I copy / extract / read / capture" - the same intent often appears under several verbs
      - Container references: any phrase like "from the X tab / panel / page" - the existing step may identify the container differently
-   - **Pass C - assertion check**: for EACH reused `Then` step, read its step definition and note what it asserts (exact count, contains, order, exact text). Compare that claim with the data the scenario sets up. Same words do not mean the same claim: a step that asserts an exact count fails when the scenario's data has a different count. `Given` and `When` steps are not checked.
+   - **Pass C - assertion check**: for EACH reused `Then` step, read its step definition and note what it asserts (exact count, contains, order, exact text). Compare that claim with the data the scenario sets up. Same words do not mean the same claim: a step that asserts an exact count fails when the scenario's data has a different count. `Given` and `When` steps are not checked. Also compare the step's own words with what it asserts: a place, an order, a count or a state the words name and the code does not check is a mismatch. For it, propose an extra `Then` step that checks the missing part.
      - Definition cannot be read (shared or external library): record "assertion unknown" and flag it. Do not guess.
      - Step is planned and has no definition yet: compare against the scenario text only and record "assertion not checkable yet".
      - Step takes a parameter such as `{int}`: the parameter fits any value. Record it and pass.
