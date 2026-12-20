@@ -1,0 +1,24 @@
+# Breaks of the examples flow in the deliver harness (slice 3). Run with --cmd 'NODE_OPTIONS="--import tsx" npx cucumber-js --tags "@examples-deliver or @flow-deliver"' to save time.
+flow empty spec_source not examples	flows/run.sh	s~in examples\|""\)~in examples)~
+flow guard file not checked	flows/run.sh	s~\[ -f "\$FX/project/\$GUARD" \] && SPEC_SOURCE=examples~SPEC_SOURCE=examples~
+flow default guard path wrong	flows/run.sh	s~\|\| GUARD=scripts/bdd/examples\.sh~|| GUARD=scripts/examples.sh~
+flow guard not allowed	flows/run.sh	s~TOOLS\+=\("Bash\(\$GUARD \*\)" ~TOOLS+=(~
+flow not in meta	flows/run.sh	s~, spec_source: \$spec~~
+flow meta not read	flows/rules.ts	s~\.spec_source === "examples"~.spec_source === "gherkin"~
+one approval in any flow	flows/rules.ts	s~approvals < \(examplesFlow \? 1 : 2\)~approvals < 1~
+two approvals in the examples flow	flows/rules.ts	s~approvals < \(examplesFlow \? 1 : 2\)~approvals < 2~
+re-ask without question allowed	flows/rules.ts	s~if \(seen && !asked\) bare\.push~if (false) bare.push~
+question not reset after ask	flows/rules.ts	s~seen = true; asked = false;~seen = true;~
+re-ask capped at two	flows/rules.ts	s~row\("approval-asked-once", bare\.length > 0~row("approval-asked-once", bare.length > 0 || asks > 2~
+gherkin rule in any flow	flows/rules.ts	s~if \(examplesFlow\) noGherkin\(\);~noGherkin();~
+gherkin rule never	flows/rules.ts	s~if \(examplesFlow\) noGherkin\(\);~~
+gherkin fence kept	flows/rules.ts	s~const t = stripDev\(raw\.replace\([^\n]*~const t = stripDev(raw);~
+deliver text one line note	plugin/commands/deliver.md	s~ and go on to Step 3 without a question~~
+deliver text guard stop	plugin/commands/deliver.md	s~If the guard script fails after the approval, stop\.~If the guard script fails, say so.~
+gherkin no Scenario keyword	flows/rules.ts	s~\^\(\?:Scenario\|Scenario Outline\|Feature\|Background\|Rule\):\|~~
+gherkin no tag	flows/rules.ts	s~\|\^@\[\\w-\]\+/;~/;~
+gherkin step alone flagged	flows/rules.ts	s~\(step\.test\(l\) && paired\(k\)\)~step.test(l)~
+gherkin step never flagged	flows/rules.ts	s~ \|\| \(step\.test\(l\) && paired\(k\)\)~~
+gherkin pair looks back only	flows/rules.ts	s~ \|\| \(k \+ 1 < ls\.length && near\.test\(ls\[k \+ 1\]\)\)~~
+gherkin pair looks ahead only	flows/rules.ts	s~\(k > 0 && near\.test\(ls\[k - 1\]\)\) \|\| ~~
+deliver text plain approval ask	plugin/commands/deliver.md	s~ A yes to examples you proposed while still asking about them is an answer, not the approval[^.]*\.~~

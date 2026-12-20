@@ -66,6 +66,13 @@ One pack per change: questions, examples, edge cases, exclusions and decisions w
 | `2026-11-15-implement-test-side.md` | `implement` writes test code, `deliver` builds the feature, the build order is an option |
 | `2026-11-15-flow-call-order.md` | The flow harness records the calls of each turn and counts the build order of `deliver` |
 | `2026-11-15-forced-red-actual-side.md` | The forced red in `implement` breaks what the step observes, with the expected side as the fallback |
+| `2026-11-15-examples-source.md` | Labelled examples are the source of the spec, and the Gherkin is generated and hidden from authors and approvers |
+| `2026-11-16-examples-app.md` | An app where a story becomes examples checked for contradiction, overlap and value, approved once as the scope |
+| `2026-11-20-examples-generation.md` | `design` generates scenarios from the examples file, and `init` adds the guard script to the project |
+| `2026-11-23-examples-deliver.md` | `deliver` with one approval in the examples flow, the report by example id, and a harness rule for Gherkin |
+| `2026-12-17-submodule-branch.md` | A branch in the submodule that holds the feature folder, before the first write there |
+| `2026-12-17-examples-flow-trial.md` | The first real-project trial of the examples flow: existing scenarios in a specs submodule, one approval, findings |
+| `2026-12-17-step5-screenshot.md` | A `screenshot` row so step 5 of `deliver` can look at a screen, proposed by `init --detect` for Playwright |
 | `2026-11-13-go-public.md` | The README for a public repository, and the audit done before the flip |
 
 ## trials/
