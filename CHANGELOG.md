@@ -17,6 +17,8 @@ Labelled examples can be the source of your scenarios. You approve the examples 
 - **`screenshot` row (new, optional).** A command that runs the scenarios `{grep}` names and leaves a picture of each under `test_results_dir`. Step 5 of `deliver` runs it and looks at the pictures, and takes a picture that disagrees once more before it counts. Without the row it writes no screenshot command of its own: the examples on a screen are reported as not looked at, and a developer line names the row. `/bdd:init --detect` proposes the row for Playwright and shows the one config line that turns screenshots on. It never edits the Playwright config.
 - **Feature files in a git submodule get a branch there.** Before the first write into a feature folder inside a submodule that has no branch, or is on its default branch, `design`, `implement` and `triage` create `bdd/<story-slug>` in the submodule and say so. Nothing is committed. The `deliver` report says that the app's pin to the submodule moves only after that change is merged.
 - **`discover` writes no examples file.** `design` writes it, after the approval.
+- **A `Then` step must check what its words say.** `implement` compares each `Then` step's words (a value, a place, an order, a count or a state) with its code. A gap in a step it wrote is fixed in the code. A reused step is never edited: one more `Then` line checks the missing part, and the scenario is generated again in the examples flow or approved again in the Gherkin flow. With no reliable check, the example is reported as couldn't be checked. `design` Pass C now also compares a reused step's words with its code, before the approval.
+- **"Checked by:" under each passed example.** The `deliver` report says in plain words what the test looked at, written from the code, so a check narrower than the example shows.
 
 ### Project-file installs
 
@@ -25,9 +27,9 @@ Labelled examples can be the source of your scenarios. You approve the examples 
 ### Repo
 
 - The guard script `scripts/examples.sh` checks ids, values and hashes mechanically. `init` pins it to a tag and a SHA-256, and only a release moves the pin: `tests/check_release.sh` checks it.
-- The flow harness has fixture `e` (the examples flow), records the flow in `meta.json`, and counts `no-gherkin`. `report-shape` takes the agreed examples from the checklist.
+- The flow harness has fixture `e` (the examples flow), records the flow in `meta.json`, and counts `no-gherkin` and `checked-by`. `report-shape` takes the agreed examples from the checklist.
 - Two real runs on a project with existing scenarios in a specs submodule: `docs/discovery/2026-12-17-examples-flow-trial.md`.
-- About 866 scenarios in `specs/features`.
+- About 874 scenarios in `specs/features`.
 
 ## 0.7.2 (2026-11-15)
 
